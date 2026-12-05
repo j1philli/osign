@@ -1,2 +1,6 @@
 # Windows batch scripts must keep CRLF line endings
 *.bat text eol=crlf
+# Conformance files are compared byte for byte: never convert line endings.
+conformance/** -text
+# osign pages are canonical with LF line endings.
+*.canvas text eol=lf

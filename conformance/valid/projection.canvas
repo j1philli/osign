@@ -1,0 +1,286 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "id": "doc-projection"
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "type": "group",
+      "x": 100,
+      "y": 100,
+      "width": 801,
+      "height": 601,
+      "color": "#FFFFFF",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 100.5,
+          "y": 100.25,
+          "width": 800,
+          "height": 600
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#FFFFFF80",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rgba",
+      "type": "group",
+      "x": 110,
+      "y": 110,
+      "width": 21,
+      "height": 21,
+      "color": "#f0a",
+      "osign": {
+        "kind": "rect",
+        "parent": "frame",
+        "transform": {
+          "x": 10,
+          "y": 10,
+          "width": 20.4,
+          "height": 20.6
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#f0a8",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gradient",
+      "type": "group",
+      "x": 140,
+      "y": 110,
+      "width": 21,
+      "height": 21,
+      "osign": {
+        "kind": "rect",
+        "parent": "frame",
+        "transform": {
+          "x": 40,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        },
+        "style": {
+          "fills": [
+            {
+              "stops": [
+                {
+                  "color": "#000000",
+                  "position": 0
+                },
+                {
+                  "color": "#ffffff",
+                  "position": 1
+                }
+              ],
+              "type": "linear"
+            },
+            {
+              "color": "#123456",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "preset",
+      "type": "group",
+      "x": 170,
+      "y": 110,
+      "width": 21,
+      "height": 21,
+      "color": "3",
+      "osign": {
+        "kind": "ellipse",
+        "parent": "frame",
+        "transform": {
+          "x": 70,
+          "y": 10,
+          "width": 20,
+          "height": 20
+        },
+        "style": {
+          "canvasColor": "3",
+          "fills": [
+            {
+              "color": "#123456",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rotated",
+      "type": "group",
+      "x": 194,
+      "y": 178,
+      "width": 113,
+      "height": 94,
+      "osign": {
+        "kind": "rect",
+        "parent": "frame",
+        "transform": {
+          "x": 100,
+          "y": 100,
+          "width": 100,
+          "height": 50,
+          "rotation": 30
+        }
+      }
+    },
+    {
+      "id": "nested-rotation",
+      "type": "group",
+      "x": 214,
+      "y": 194,
+      "width": 35,
+      "height": 28,
+      "osign": {
+        "kind": "group",
+        "parent": "rotated",
+        "transform": {
+          "x": 10,
+          "y": 10,
+          "width": 30,
+          "height": 20,
+          "rotation": -15
+        }
+      }
+    },
+    {
+      "id": "quarter",
+      "type": "group",
+      "x": 425,
+      "y": 175,
+      "width": 51,
+      "height": 101,
+      "osign": {
+        "kind": "rect",
+        "parent": "frame",
+        "transform": {
+          "x": 300,
+          "y": 100,
+          "width": 100,
+          "height": 50,
+          "rotation": 90
+        }
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 116,
+      "y": 400,
+      "width": 201,
+      "height": 25,
+      "text": "Hello",
+      "osign": {
+        "kind": "text",
+        "parent": "frame",
+        "transform": {
+          "x": 16,
+          "y": 300,
+          "width": 200.5,
+          "height": 24
+        }
+      }
+    },
+    {
+      "id": "image",
+      "type": "file",
+      "x": 116,
+      "y": 440,
+      "width": 65,
+      "height": 65,
+      "file": "assets/9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.png",
+      "osign": {
+        "kind": "image",
+        "parent": "frame",
+        "transform": {
+          "x": 16,
+          "y": 340,
+          "width": 64,
+          "height": 64
+        }
+      }
+    },
+    {
+      "id": "link",
+      "type": "link",
+      "x": 200,
+      "y": 440,
+      "width": 121,
+      "height": 41,
+      "url": "https://jsoncanvas.org",
+      "osign": {
+        "kind": "link",
+        "parent": "frame",
+        "transform": {
+          "x": 100,
+          "y": 340,
+          "width": 120,
+          "height": 40
+        }
+      }
+    },
+    {
+      "id": "mystery-empty",
+      "type": "group",
+      "x": 400,
+      "y": 400,
+      "width": 11,
+      "height": 11,
+      "osign": {
+        "kind": "com.example.mystery",
+        "parent": "frame",
+        "transform": {
+          "x": 300,
+          "y": 300,
+          "width": 10,
+          "height": 10
+        }
+      }
+    },
+    {
+      "id": "mystery-text",
+      "type": "text",
+      "x": 420,
+      "y": 400,
+      "width": 61,
+      "height": 21,
+      "text": "has text",
+      "osign": {
+        "kind": "com.example.mystery",
+        "parent": "frame",
+        "transform": {
+          "x": 320,
+          "y": 300,
+          "width": 60,
+          "height": 20
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e",
+      "fromNode": "title",
+      "toNode": "image"
+    }
+  ]
+}

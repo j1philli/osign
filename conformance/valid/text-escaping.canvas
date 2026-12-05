@@ -1,0 +1,80 @@
+{
+  "osign": {
+    "version": "0.2.0"
+  },
+  "nodes": [
+    {
+      "id": "design",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 40,
+      "text": "\\*literal\\* \\#tag \\[\\[link\\]\\] 3-2\\=1\n\\- item\n1\\. first\nC:\\\\path",
+      "osign": {
+        "kind": "text",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 200,
+          "height": 40
+        }
+      }
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "x": 0,
+      "y": 60,
+      "width": 200,
+      "height": 80,
+      "text": "# Heading\n**bold** and \\*escaped\\*\n- item",
+      "osign": {
+        "kind": "note",
+        "transform": {
+          "x": 0,
+          "y": 60,
+          "width": 200,
+          "height": 80
+        }
+      }
+    },
+    {
+      "id": "unescaped-design",
+      "type": "text",
+      "x": 0,
+      "y": 160,
+      "width": 200,
+      "height": 40,
+      "text": "\\*\\*typed in a Markdown tool\\*\\*",
+      "osign": {
+        "kind": "text",
+        "transform": {
+          "x": 0,
+          "y": 160,
+          "width": 200,
+          "height": 40
+        }
+      }
+    },
+    {
+      "id": "custom",
+      "type": "text",
+      "x": 0,
+      "y": 220,
+      "width": 200,
+      "height": 40,
+      "text": "a\\_b",
+      "osign": {
+        "kind": "com.example.sticker",
+        "transform": {
+          "x": 0,
+          "y": 220,
+          "width": 200,
+          "height": 40
+        }
+      }
+    }
+  ],
+  "edges": []
+}

@@ -1,0 +1,22 @@
+{
+  "osign": {"version": "0.2.0", "id": "doc-projection"},
+  "nodes": [
+    {"id": "frame", "osign": {"kind": "frame", "transform": {"x": 100.5, "y": 100.25, "width": 800, "height": 600},
+      "style": {"fills": [{"type": "solid", "color": "#FFFFFF80"}]}}},
+    {"id": "rgba", "osign": {"kind": "rect", "parent": "frame", "transform": {"x": 10, "y": 10, "width": 20.4, "height": 20.6},
+      "style": {"fills": [{"type": "solid", "color": "#f0a8"}]}}},
+    {"id": "gradient", "osign": {"kind": "rect", "parent": "frame", "transform": {"x": 40, "y": 10, "width": 20, "height": 20},
+      "style": {"fills": [{"type": "linear", "stops": [{"position": 0, "color": "#000000"}, {"position": 1, "color": "#ffffff"}]}, {"type": "solid", "color": "#123456"}]}}},
+    {"id": "preset", "osign": {"kind": "ellipse", "parent": "frame", "transform": {"x": 70, "y": 10, "width": 20, "height": 20},
+      "style": {"canvasColor": "3", "fills": [{"type": "solid", "color": "#123456"}]}}},
+    {"id": "rotated", "osign": {"kind": "rect", "parent": "frame", "transform": {"x": 100, "y": 100, "width": 100, "height": 50, "rotation": 30}}},
+    {"id": "quarter", "osign": {"kind": "rect", "parent": "frame", "transform": {"x": 300, "y": 100, "width": 100, "height": 50, "rotation": 90}}},
+    {"id": "nested-rotation", "osign": {"kind": "group", "parent": "rotated", "transform": {"x": 10, "y": 10, "width": 30, "height": 20, "rotation": -15}}},
+    {"id": "title", "text": "Hello", "osign": {"kind": "text", "parent": "frame", "transform": {"x": 16, "y": 300, "width": 200.5, "height": 24}}},
+    {"id": "image", "file": "assets/9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08.png", "osign": {"kind": "image", "parent": "frame", "transform": {"x": 16, "y": 340, "width": 64, "height": 64}}},
+    {"id": "link", "url": "https://jsoncanvas.org", "osign": {"kind": "link", "parent": "frame", "transform": {"x": 100, "y": 340, "width": 120, "height": 40}}},
+    {"id": "mystery-empty", "osign": {"kind": "com.example.mystery", "parent": "frame", "transform": {"x": 300, "y": 300, "width": 10, "height": 10}}},
+    {"id": "mystery-text", "text": "has text", "osign": {"kind": "com.example.mystery", "parent": "frame", "transform": {"x": 320, "y": 300, "width": 60, "height": 20}}}
+  ],
+  "edges": [{"id": "e", "fromNode": "title", "toNode": "image"}]
+}

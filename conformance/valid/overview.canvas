@@ -1,0 +1,58 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "name": "Hello"
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 300,
+      "color": "#ffffff",
+      "label": "Frame",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 300
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 40,
+      "y": 40,
+      "width": 200,
+      "height": 32,
+      "text": "Hello, osign",
+      "osign": {
+        "kind": "text",
+        "parent": "frame",
+        "transform": {
+          "x": 40,
+          "y": 40,
+          "width": 200,
+          "height": 32
+        },
+        "text": {
+          "fontSize": 24
+        }
+      }
+    }
+  ],
+  "edges": []
+}

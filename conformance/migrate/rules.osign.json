@@ -1,0 +1,21 @@
+{
+  "id": "doc-rules",
+  "name": "Migration rules",
+  "osign_version": "0.1.0",
+  "canvas_version": "1.0",
+  "x-custom": {"kept": true},
+  "nodes": [
+    {"id": "top", "type": "frame", "x": 0, "y": 0, "width": 400, "height": 300, "z_index": 2, "label": "Top frame", "children": ["box", "caption"]},
+    {"id": "bottom", "type": "frame", "x": 500.5, "y": 0, "width": 200, "height": 200, "z_index": 1, "label": "Bottom frame"},
+    {"id": "box", "type": "shape", "parentId": "top", "x": 20.25, "y": 30, "width": 100, "height": 50, "label": "Box",
+     "style": {"fill": "#3366FF", "stroke": "#000000", "borderRadius": 6, "opacity": 0.5}},
+    {"id": "caption", "type": "text", "parentId": "top", "x": 20, "y": 100, "width": 200, "height": 24, "label": "Price: 5 * 3 = 15",
+     "style": {"fill": "#111111"}, "data": {"com.example": {"b": 1, "a": 2}}},
+    {"id": "stray", "type": "shape", "parentId": "ghost", "x": 900, "y": 10, "width": 10, "height": 10}
+  ],
+  "edges": [
+    {"id": "c1", "fromNodeId": "top", "toNodeId": "box", "label": "contains"},
+    {"id": "c2", "fromNodeId": "bottom", "toNodeId": "box", "label": "contains"},
+    {"id": "flow", "fromNodeId": "box", "toNodeId": "bottom", "label": "next", "style": {"dashed": true}}
+  ]
+}

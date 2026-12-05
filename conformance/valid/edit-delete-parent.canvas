@@ -1,0 +1,73 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "id": "doc-edits"
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "type": "group",
+      "x": 100,
+      "y": 100,
+      "width": 801,
+      "height": 601,
+      "color": "#ffffff",
+      "label": "Hero",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 100.5,
+          "y": 100.25,
+          "width": 800,
+          "height": 600
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tilted",
+      "type": "group",
+      "x": 494,
+      "y": 178,
+      "width": 113,
+      "height": 94,
+      "osign": {
+        "kind": "rect",
+        "parent": "frame",
+        "transform": {
+          "x": 400,
+          "y": 100,
+          "width": 100,
+          "height": 50,
+          "rotation": 30
+        }
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "x": 156,
+      "y": 156,
+      "width": 201,
+      "height": 25,
+      "text": "Hello",
+      "osign": {
+        "kind": "text",
+        "transform": {
+          "x": 156,
+          "y": 156,
+          "width": 201,
+          "height": 25
+        }
+      }
+    }
+  ],
+  "edges": []
+}

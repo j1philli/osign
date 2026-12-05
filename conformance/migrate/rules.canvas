@@ -1,0 +1,159 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "id": "doc-rules",
+    "name": "Migration rules",
+    "migratedFrom": "0.1.0"
+  },
+  "nodes": [
+    {
+      "id": "stray",
+      "type": "group",
+      "x": 900,
+      "y": 10,
+      "width": 10,
+      "height": 10,
+      "osign": {
+        "kind": "rect",
+        "transform": {
+          "x": 900,
+          "y": 10,
+          "width": 10,
+          "height": 10
+        }
+      }
+    },
+    {
+      "id": "bottom",
+      "type": "group",
+      "x": 500,
+      "y": 0,
+      "width": 201,
+      "height": 200,
+      "label": "Bottom frame",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 500.5,
+          "y": 0,
+          "width": 200,
+          "height": 200
+        }
+      }
+    },
+    {
+      "id": "top",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 300,
+      "label": "Top frame",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 300
+        }
+      }
+    },
+    {
+      "id": "box",
+      "type": "group",
+      "x": 20,
+      "y": 30,
+      "width": 101,
+      "height": 50,
+      "color": "#3366FF",
+      "label": "Box",
+      "osign": {
+        "kind": "rect",
+        "parent": "top",
+        "transform": {
+          "x": 20.25,
+          "y": 30,
+          "width": 100,
+          "height": 50
+        },
+        "style": {
+          "cornerRadius": 6,
+          "fills": [
+            {
+              "color": "#3366FF",
+              "type": "solid"
+            }
+          ],
+          "opacity": 0.5,
+          "strokes": [
+            {
+              "color": "#000000",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "x": 20,
+      "y": 100,
+      "width": 200,
+      "height": 24,
+      "color": "#111111",
+      "text": "Price: 5 \\* 3 \\= 15",
+      "osign": {
+        "kind": "text",
+        "parent": "top",
+        "transform": {
+          "x": 20,
+          "y": 100,
+          "width": 200,
+          "height": 24
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#111111",
+              "type": "solid"
+            }
+          ]
+        },
+        "data": {
+          "com.example": {
+            "a": 2,
+            "b": 1
+          }
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "c2",
+      "fromNode": "bottom",
+      "toNode": "box",
+      "label": "contains"
+    },
+    {
+      "id": "flow",
+      "fromNode": "box",
+      "toNode": "bottom",
+      "label": "next",
+      "osign": {
+        "style": {
+          "dashed": true
+        }
+      }
+    }
+  ],
+  "x-custom": {
+    "kept": true
+  }
+}

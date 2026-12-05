@@ -1,0 +1,615 @@
+{
+  "format": "0.2.0",
+  "cases": [
+    {
+      "id": "valid/minimal",
+      "kind": "canonical",
+      "input": "valid/minimal.canvas",
+      "description": "The smallest page: a header with a version and empty node and edge arrays."
+    },
+    {
+      "id": "valid/overview",
+      "kind": "canonical",
+      "input": "valid/overview.canvas",
+      "description": "The example page from docs/osign-overview.md: a frame with a text child."
+    },
+    {
+      "id": "valid/hello-world",
+      "kind": "canonical",
+      "input": "migrate/hello-world.canvas",
+      "description": "The migrated hello-world example: frames, text, images, a 0.1 auto-layout hint and component metadata carried as opaque extension data."
+    },
+    {
+      "id": "valid/mobile-app",
+      "kind": "canonical",
+      "input": "migrate/mobile-app.canvas",
+      "description": "The migrated mobile-app example: a deep tree of frames, shapes, text and images."
+    },
+    {
+      "id": "valid/header-only",
+      "kind": "format",
+      "input": "valid/header-only.input.canvas",
+      "expected": "valid/header-only.canvas",
+      "description": "A header with no `nodes` or `edges`: both are written as empty arrays. A pre-release version (`0.2.0-draft`) is accepted and kept verbatim.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/header-without-version",
+      "kind": "format",
+      "input": "valid/header-without-version.input.canvas",
+      "expected": "valid/header-without-version.canvas",
+      "description": "A header with no `version`. Validation reports it; the tolerant reader assumes its own version and the writer inserts it.",
+      "errors": [
+        "version"
+      ],
+      "reconciliations": []
+    },
+    {
+      "id": "valid/key-order",
+      "kind": "format",
+      "input": "valid/key-order.input.canvas",
+      "expected": "valid/key-order.canvas",
+      "description": "Keys in scrambled order at every level, with unknown keys on the top level, the header, nodes, node `osign` objects, transforms, styles and edges. Known keys take their canonical positions; unknown keys are kept and sorted; defaults such as `visible: true` are kept as written.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/numbers",
+      "kind": "format",
+      "input": "valid/numbers.input.canvas",
+      "expected": "valid/numbers.canvas",
+      "description": "Number formatting: integral values without a fraction, `-0` as `0`, ECMAScript exponent thresholds, values beyond 2^53 rounded to the nearest double, and `rotation: 0` omitted.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/strings",
+      "kind": "format",
+      "input": "valid/strings.input.canvas",
+      "expected": "valid/strings.canvas",
+      "description": "String escaping: only `\"`, `\\` and control characters are escaped; `\\u` escapes of other characters, including `/` and surrogate pairs, are written as UTF-8. Keys sort by UTF-16 code units.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/text-escaping",
+      "kind": "format",
+      "input": "valid/text-escaping.input.canvas",
+      "expected": "valid/text-escaping.canvas",
+      "description": "Markdown escaping: design text (`kind: text` and unknown kinds) is unescaped on read and escaped on write; notes keep their Markdown source byte for byte.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/projection",
+      "kind": "format",
+      "input": "valid/projection.input.canvas",
+      "expected": "valid/projection.canvas",
+      "description": "Nodes written with only an `osign` layer and no JSON Canvas fields: the canvas layer (type, integer box, color) is derived, not reconciled. Covers rotation, nested rotation, #RRGGBBAA and #RGBA fills, gradients, canvasColor presets, file and link content, and unknown kinds.",
+      "errors": [
+        "json-canvas"
+      ],
+      "reconciliations": []
+    },
+    {
+      "id": "valid/order",
+      "kind": "format",
+      "input": "valid/order.input.canvas",
+      "expected": "valid/order.canvas",
+      "description": "Children listed before their parents: nodes are written in depth-first pre-order, siblings keeping their relative order and roots their input order.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/obsidian-plain",
+      "kind": "format",
+      "input": "valid/obsidian-plain.input.canvas",
+      "expected": "valid/obsidian-plain.canvas",
+      "description": "A plain JSON Canvas file as Obsidian writes it, with no osign header: every node is adopted (groups become sections, text cards become notes) and parents are chosen by containment.",
+      "reconciliations": [
+        {
+          "kind": "adopted",
+          "id": "g1"
+        },
+        {
+          "kind": "adopted",
+          "id": "t1"
+        },
+        {
+          "kind": "adopted",
+          "id": "t2"
+        },
+        {
+          "kind": "adopted",
+          "id": "l1"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-move-group",
+      "kind": "format",
+      "input": "valid/edit-move-group.input.canvas",
+      "expected": "valid/edit-move-group.canvas",
+      "description": "A JSON Canvas tool moved a frame together with everything inside it: only the frame's transform changes.",
+      "reconciliations": [
+        {
+          "kind": "moved",
+          "id": "frame"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-move-child",
+      "kind": "format",
+      "input": "valid/edit-move-child.input.canvas",
+      "expected": "valid/edit-move-child.canvas",
+      "description": "A JSON Canvas tool moved one nested node: its parent-relative transform is translated.",
+      "reconciliations": [
+        {
+          "kind": "moved",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-move-rotated",
+      "kind": "format",
+      "input": "valid/edit-move-rotated.input.canvas",
+      "expected": "valid/edit-move-rotated.canvas",
+      "description": "A JSON Canvas tool moved a rotated node: the translation is applied and the rotation kept.",
+      "reconciliations": [
+        {
+          "kind": "moved",
+          "id": "tilted"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-resize-rotated",
+      "kind": "format",
+      "input": "valid/edit-resize-rotated.input.canvas",
+      "expected": "valid/edit-resize-rotated.canvas",
+      "description": "A JSON Canvas tool resized the bounding box of a rotated node: its unrotated size scales by the box ratio and the box corner is re-aligned.",
+      "reconciliations": [
+        {
+          "kind": "resized",
+          "id": "tilted"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-resize-recolor",
+      "kind": "format",
+      "input": "valid/edit-resize-recolor.input.canvas",
+      "expected": "valid/edit-resize-recolor.canvas",
+      "description": "A JSON Canvas tool resized one node, changed colors to a hex value and a preset, and edited text. An axis-aligned resize takes the whole file box, which can make a child's derived box differ by a pixel; that child is then resized too.",
+      "reconciliations": [
+        {
+          "kind": "recolored",
+          "id": "frame"
+        },
+        {
+          "kind": "resized",
+          "id": "card"
+        },
+        {
+          "kind": "recolored",
+          "id": "card"
+        },
+        {
+          "kind": "resized",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-remove-color",
+      "kind": "format",
+      "input": "valid/edit-remove-color.input.canvas",
+      "expected": "valid/edit-remove-color.canvas",
+      "description": "A JSON Canvas tool removed a node's color: its first solid fill is removed.",
+      "reconciliations": [
+        {
+          "kind": "recolored",
+          "id": "frame"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-retype",
+      "kind": "format",
+      "input": "valid/edit-retype.input.canvas",
+      "expected": "valid/edit-retype.canvas",
+      "description": "A JSON Canvas tool changed a node's `type`. The type is derived from content, so it is reported and rewritten.",
+      "reconciliations": [
+        {
+          "kind": "retyped",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-add-url",
+      "kind": "format",
+      "input": "valid/edit-add-url.input.canvas",
+      "expected": "valid/edit-add-url.canvas",
+      "description": "A JSON Canvas tool turned a group into a link by adding a `url`: the url is content, so the derived type becomes `link`.",
+      "reconciliations": []
+    },
+    {
+      "id": "valid/edit-adopt",
+      "kind": "format",
+      "input": "valid/edit-adopt.input.canvas",
+      "expected": "valid/edit-adopt.canvas",
+      "description": "A JSON Canvas tool added cards, a file, a group and a link. Each is adopted, with its parent chosen as the smallest earlier container that encloses it.",
+      "reconciliations": [
+        {
+          "kind": "adopted",
+          "id": "sticky"
+        },
+        {
+          "kind": "adopted",
+          "id": "img"
+        },
+        {
+          "kind": "adopted",
+          "id": "area"
+        },
+        {
+          "kind": "adopted",
+          "id": "later"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-delete-parent",
+      "kind": "format",
+      "input": "valid/edit-delete-parent.input.canvas",
+      "expected": "valid/edit-delete-parent.canvas",
+      "description": "A JSON Canvas tool deleted a node that had children: the child becomes a root where it was drawn.",
+      "reconciliations": [
+        {
+          "kind": "orphaned",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-cycle",
+      "kind": "format",
+      "input": "valid/edit-cycle.input.canvas",
+      "expected": "valid/edit-cycle.canvas",
+      "description": "Two nodes name each other as parent: the cycle is broken at the first node reached twice, which becomes a root where it was drawn.",
+      "reconciliations": [
+        {
+          "kind": "cycle-broken",
+          "id": "card"
+        },
+        {
+          "kind": "resized",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/edit-float-coordinates",
+      "kind": "format",
+      "input": "valid/edit-float-coordinates.input.canvas",
+      "expected": "valid/edit-float-coordinates.canvas",
+      "description": "A tool wrote a fractional JSON Canvas coordinate, which JSON Canvas forbids. Validation reports it; the tolerant reader rounds it and reconciles the move.",
+      "errors": [
+        "json-canvas"
+      ],
+      "reconciliations": [
+        {
+          "kind": "moved",
+          "id": "title"
+        }
+      ]
+    },
+    {
+      "id": "valid/document-manifest",
+      "kind": "format",
+      "input": "valid/document.input.json",
+      "expected": "valid/document.json",
+      "description": "A document manifest (`document.json`): header keys, page entry keys and unknown keys in canonical order.",
+      "reconciliations": []
+    },
+    {
+      "id": "invalid/json-syntax",
+      "kind": "reject",
+      "input": "invalid/json-syntax.canvas",
+      "error": "json",
+      "description": "Malformed JSON."
+    },
+    {
+      "id": "invalid/json-trailing-comma",
+      "kind": "reject",
+      "input": "invalid/json-trailing-comma.canvas",
+      "error": "json",
+      "description": "A trailing comma is not JSON."
+    },
+    {
+      "id": "invalid/json-duplicate-member",
+      "kind": "reject",
+      "input": "invalid/json-duplicate-member.canvas",
+      "error": "json",
+      "description": "Duplicate member names in a node."
+    },
+    {
+      "id": "invalid/json-duplicate-header-member",
+      "kind": "reject",
+      "input": "invalid/json-duplicate-header-member.canvas",
+      "error": "json",
+      "description": "Duplicate member names in the header."
+    },
+    {
+      "id": "invalid/json-lone-surrogate",
+      "kind": "reject",
+      "input": "invalid/json-lone-surrogate.canvas",
+      "error": "json",
+      "description": "A `\\u` escape of a lone UTF-16 surrogate."
+    },
+    {
+      "id": "invalid/json-number-overflow",
+      "kind": "reject",
+      "input": "invalid/json-number-overflow.canvas",
+      "error": "json",
+      "description": "A number outside the range of an IEEE-754 double."
+    },
+    {
+      "id": "invalid/json-invalid-utf8",
+      "kind": "reject",
+      "input": "invalid/json-invalid-utf8.canvas",
+      "error": "json",
+      "description": "Bytes that are not UTF-8."
+    },
+    {
+      "id": "invalid/structure-top-level-array",
+      "kind": "reject",
+      "input": "invalid/structure-top-level-array.canvas",
+      "error": "structure",
+      "description": "The top level is an array."
+    },
+    {
+      "id": "invalid/structure-nodes-object",
+      "kind": "reject",
+      "input": "invalid/structure-nodes-object.canvas",
+      "error": "structure",
+      "description": "`nodes` is an object."
+    },
+    {
+      "id": "invalid/structure-edge-not-object",
+      "kind": "reject",
+      "input": "invalid/structure-edge-not-object.canvas",
+      "error": "structure",
+      "description": "An edge is a number."
+    },
+    {
+      "id": "invalid/structure-header-null",
+      "kind": "reject",
+      "input": "invalid/structure-header-null.canvas",
+      "error": "structure",
+      "description": "The `osign` header is null."
+    },
+    {
+      "id": "invalid/structure-node-without-id",
+      "kind": "reject",
+      "input": "invalid/structure-node-without-id.canvas",
+      "error": "structure",
+      "description": "A node has no `id`."
+    },
+    {
+      "id": "invalid/structure-label-not-string",
+      "kind": "reject",
+      "input": "invalid/structure-label-not-string.canvas",
+      "error": "structure",
+      "description": "A node `label` is a number."
+    },
+    {
+      "id": "invalid/structure-coordinate-string",
+      "kind": "reject",
+      "input": "invalid/structure-coordinate-string.canvas",
+      "error": "structure",
+      "description": "A JSON Canvas coordinate is a string."
+    },
+    {
+      "id": "invalid/duplicate-id",
+      "kind": "reject",
+      "input": "invalid/duplicate-id.canvas",
+      "error": "duplicate-id",
+      "description": "Two nodes share an id."
+    },
+    {
+      "id": "invalid/osign-layer-null",
+      "kind": "reject",
+      "input": "invalid/osign-layer-null.canvas",
+      "error": "osign-layer",
+      "description": "A node's `osign` member is null."
+    },
+    {
+      "id": "invalid/osign-layer-kind-number",
+      "kind": "reject",
+      "input": "invalid/osign-layer-kind-number.canvas",
+      "error": "osign-layer",
+      "description": "`osign.kind` is a number."
+    },
+    {
+      "id": "invalid/osign-layer-parent-array",
+      "kind": "reject",
+      "input": "invalid/osign-layer-parent-array.canvas",
+      "error": "osign-layer",
+      "description": "`osign.parent` is an array."
+    },
+    {
+      "id": "invalid/osign-layer-transform-string",
+      "kind": "reject",
+      "input": "invalid/osign-layer-transform-string.canvas",
+      "error": "osign-layer",
+      "description": "`osign.transform` is a string."
+    },
+    {
+      "id": "invalid/osign-layer-transform-field-string",
+      "kind": "reject",
+      "input": "invalid/osign-layer-transform-field-string.canvas",
+      "error": "osign-layer",
+      "description": "`osign.transform.x` is a string."
+    },
+    {
+      "id": "invalid/osign-layer-negative-width",
+      "kind": "reject",
+      "input": "invalid/osign-layer-negative-width.canvas",
+      "error": "osign-layer",
+      "description": "`osign.transform.width` is negative."
+    },
+    {
+      "id": "invalid/osign-layer-style-array",
+      "kind": "reject",
+      "input": "invalid/osign-layer-style-array.canvas",
+      "error": "osign-layer",
+      "description": "`osign.style` is an array."
+    },
+    {
+      "id": "invalid/version-missing",
+      "kind": "reject",
+      "input": "invalid/version-missing.canvas",
+      "error": "version",
+      "description": "The header has no `version`."
+    },
+    {
+      "id": "invalid/version-number",
+      "kind": "reject",
+      "input": "invalid/version-number.canvas",
+      "error": "version",
+      "description": "`version` is a number."
+    },
+    {
+      "id": "invalid/version-not-semver",
+      "kind": "reject",
+      "input": "invalid/version-not-semver.canvas",
+      "error": "version",
+      "description": "`version` is not MAJOR.MINOR.PATCH."
+    },
+    {
+      "id": "invalid/version-older",
+      "kind": "reject",
+      "input": "invalid/version-older.canvas",
+      "error": "version",
+      "description": "`version` 0.1.0 in a 0.2-style header: a different compatibility level."
+    },
+    {
+      "id": "invalid/version-newer-minor",
+      "kind": "reject",
+      "input": "invalid/version-newer-minor.canvas",
+      "error": "version",
+      "description": "`version` 0.3.0: before 1.0 the minor version is the compatibility level."
+    },
+    {
+      "id": "invalid/version-newer-major",
+      "kind": "reject",
+      "input": "invalid/version-newer-major.canvas",
+      "error": "version",
+      "description": "`version` 1.0.0."
+    },
+    {
+      "id": "invalid/json-canvas-edge-to-missing-node",
+      "kind": "reject",
+      "input": "invalid/json-canvas-edge-to-missing-node.canvas",
+      "error": "json-canvas",
+      "description": "An edge points at a node that does not exist."
+    },
+    {
+      "id": "invalid/json-canvas-named-color",
+      "kind": "reject",
+      "input": "invalid/json-canvas-named-color.canvas",
+      "error": "json-canvas",
+      "description": "A color that is neither a preset nor hex."
+    },
+    {
+      "id": "invalid/json-canvas-osign-kind-as-type",
+      "kind": "reject",
+      "input": "invalid/json-canvas-osign-kind-as-type.canvas",
+      "error": "json-canvas",
+      "description": "An osign kind written as the JSON Canvas `type`."
+    },
+    {
+      "id": "invalid/json-canvas-fractional-coordinate",
+      "kind": "reject",
+      "input": "invalid/json-canvas-fractional-coordinate.canvas",
+      "error": "json-canvas",
+      "description": "A fractional JSON Canvas coordinate."
+    },
+    {
+      "id": "invalid/json-canvas-text-without-text",
+      "kind": "reject",
+      "input": "invalid/json-canvas-text-without-text.canvas",
+      "error": "json-canvas",
+      "description": "A JSON Canvas text node without `text`."
+    },
+    {
+      "id": "invalid/json-canvas-edge-side",
+      "kind": "reject",
+      "input": "invalid/json-canvas-edge-side.canvas",
+      "error": "json-canvas",
+      "description": "An edge side that JSON Canvas does not define."
+    },
+    {
+      "id": "invalid/legacy-hello-world",
+      "kind": "reject",
+      "input": "invalid/legacy-hello-world.osign.json",
+      "error": "legacy",
+      "description": "The osign 0.1 hello-world example: it must be migrated, not read."
+    },
+    {
+      "id": "invalid/legacy-minimal",
+      "kind": "reject",
+      "input": "invalid/legacy-minimal.osign.json",
+      "error": "legacy",
+      "description": "A minimal osign 0.1 file."
+    },
+    {
+      "id": "invalid/manifest-without-header",
+      "kind": "reject",
+      "input": "invalid/manifest-without-header.json",
+      "error": "manifest",
+      "description": "A manifest with no `osign` header."
+    },
+    {
+      "id": "invalid/manifest-escaping-path",
+      "kind": "reject",
+      "input": "invalid/manifest-escaping-path.json",
+      "error": "manifest",
+      "description": "A page path that leaves the document directory."
+    },
+    {
+      "id": "invalid/manifest-page-without-file",
+      "kind": "reject",
+      "input": "invalid/manifest-page-without-file.json",
+      "error": "manifest",
+      "description": "A page entry without `file`."
+    },
+    {
+      "id": "invalid/manifest-duplicate-page-id",
+      "kind": "reject",
+      "input": "invalid/manifest-duplicate-page-id.json",
+      "error": "duplicate-id",
+      "description": "Two pages share an id."
+    },
+    {
+      "id": "migrate/hello-world",
+      "kind": "migrate",
+      "input": "migrate/hello-world.osign.json",
+      "expected": "migrate/hello-world.canvas",
+      "description": "The public osign 0.1 hello-world example."
+    },
+    {
+      "id": "migrate/mobile-app",
+      "kind": "migrate",
+      "input": "migrate/mobile-app.osign.json",
+      "expected": "migrate/mobile-app.canvas",
+      "description": "The public osign 0.1 mobile-app example."
+    },
+    {
+      "id": "migrate/rules",
+      "kind": "migrate",
+      "input": "migrate/rules.osign.json",
+      "expected": "migrate/rules.canvas",
+      "description": "Every migration rule: kinds, text labels, style renames, parent-relative geometry, z_index order, missing parents, containment edges, edge renames and unknown keys."
+    }
+  ]
+}
