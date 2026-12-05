@@ -1,14 +1,16 @@
 # RFC 0002: osign v0.2
 
-- **Status:** proposed
-- **Replaces:** osign 0.1.0 (a migration is defined in §11)
-- **Reference implementation:** a Rust crate (codec, JSON Canvas validator, reconciliation, migration). It will be contributed to this repo in a follow-up PR.
+- **Status:** accepted (2026-12-05), with the amendments listed in §15
+- **Replaces:** osign 0.1.0 (a migration is defined in §12)
+- **Normative specification:** [osign 0.2 file format](../osign-file-format.md). This RFC records the design and its rationale; where the two differ, the specification wins.
+- **Reference implementation:** [`rust/osign-core`](../../rust/osign-core/README.md) (codec, canonical writer, JSON Canvas validator, reconciliation, migration) and the `osign` command-line tool.
+- **Conformance corpus:** [`conformance/`](../../conformance/README.md)
 
 ## 1. Goals
 
 1. **Every osign file is a valid [JSON Canvas 1.0](https://jsoncanvas.org/spec/1.0/) file.** This is a hard requirement, checked by a conformance validator.
 2. **JSON Canvas tools get a faithful preview and can edit it safely.** osign readers pick up their edits instead of overwriting them.
-3. **Git-native.** Serialization is canonical (two writers produce identical bytes), diffs stay readable, and a semantic merge driver exists.
+3. **Git-native.** Serialization is canonical (two writers produce identical bytes), diffs stay readable, and the structure allows a semantic merge driver.
 4. **Collaboration-friendly.** Every property is an independently mergeable value: one parent pointer, sibling order given by array position, one value per property. This maps directly onto CRDTs.
 5. **Lossless.** Unknown fields survive at every level.
 6. **Self-contained.** Everything needed to render lives in the document, so it works offline and air-gapped.
@@ -97,7 +99,7 @@ A lone `.canvas` file whose top-level `osign` object carries the full header (`v
 - `id`
 - `label`: the node's name, for every kind
 - `text`: text content, escaped per §8.3
-- `file`, `subpath`, `url`, `background`, `backgroundStyle`
+- `file`, `url`, `subpath`, `background`, `backgroundStyle`
 
 **Canvas-layer fields that are derived** from the osign layer: `type`, `x`, `y`, `width`, `height`, `color`.
 
@@ -110,10 +112,11 @@ A lone `.canvas` file whose top-level `osign` object carries the full header (`v
 | `transform` | object | §6 |
 | `visible` | bool | Omitted when `true`. |
 | `locked` | bool | Omitted when `false`. |
+| `clipsContent` | bool | Frames clip descendants to their rounded box unless `false`; groups do not clip. |
 | `style` | object | §7 |
 | `text` | object | Text style, §8 |
-| `layout` | object | Auto-layout (to be specified in a future RFC) |
-| `component` | object | Component and instance data (future RFC; §10) |
+| `layout`, `layoutItem` | object | Reserved for auto-layout (future RFC); preserved |
+| `component` | object | Reserved for component and instance data (future RFC; §10); preserved |
 | `vector` | object | Paths for `vector`/`boolean` kinds, §5 |
 | `data` | object | Extensions, namespaced by reverse-DNS key (`"com.acme.plugin": {…}`) |
 
@@ -126,6 +129,7 @@ A lone `.canvas` file whose top-level `osign` object carries the full header (`v
 - Otherwise `file` if it has `file`.
 - Otherwise `link` if it has `url`.
 - Otherwise `group`.
+- `type` depends on content only, never on `kind`, so unknown kinds project the same way.
 
 **`x`, `y`, `width`, `height`:**
 - The box is the smallest integer box enclosing the node's world-space axis-aligned bounds.
@@ -148,9 +152,10 @@ When a derived field differs from the value derived from the osign layer, a JSON
 | `color` changed to hex | Replace the first solid fill, or insert one. |
 | `color` changed to a preset | Set `style.canvasColor`. |
 | `color` removed | Remove `canvasColor` if present, otherwise the first solid fill. |
-| Node has no `osign` object | **Adopt** it: kind from `type`. A `file` node with an image extension becomes `image`. Parent is the smallest container (`frame`, `group`, `component`, `instance`) that encloses its box and appears earlier in the array. |
+| Node has no `osign` object | **Adopt** it, keeping its JSON Canvas presentation. `text` becomes `note`, `group` becomes `section`, `link` stays `link`, and a `file` node becomes `image` (image extension) or `file`. Parent is the smallest container (`frame`, `group`, `section`, `component`, `instance`, `boolean`) that encloses its box and appears earlier in the array. |
 | `parent` refers to a missing node | Make the node a root at its current canvas position. |
 | Parent cycle | Break it at the node where it's detected. |
+| Node has an `osign` object but no JSON Canvas `type` | Nothing to reconcile: no JSON Canvas tool wrote it. The canvas layer is derived on write. |
 
 ## 5. Kinds
 
@@ -161,12 +166,14 @@ When a derived field differs from the value derived from the osign layer, a JSON
 | `rect`, `ellipse` | group | |
 | `vector` | group | `osign.vector.paths: [{ "d": "<SVG path data>", "windingRule": "nonzero" \| "evenodd" }]`, in node-local units |
 | `boolean` | group | `osign.vector.operation`: `union` \| `subtract` \| `intersect` \| `exclude`; operands are its children |
-| `text` | text | |
+| `text` | text | Design text: glyphs only, no background. |
+| `note` | text | A JSON Canvas card: background, border and padded Markdown-source text. `color` tints the card. Nodes adopted from JSON Canvas `text` become notes. |
+| `section` | group | A labeled, tinted canvas region (JSON Canvas group semantics). The label is drawn above the box. Nodes adopted from JSON Canvas `group` become sections. |
 | `image` | file | Prefer an image fill on a `rect` for cropping; `image` is a placed asset. |
 | `component`, `instance` | group | §10 |
 | `link`, `file` | link / file | Embeds |
 
-Unknown kinds MUST be preserved and are projected to `group`.
+Unknown kinds MUST be preserved. Like every kind, their JSON Canvas `type` is derived from content (§4.1).
 
 ## 6. Structure and geometry
 
@@ -217,6 +224,10 @@ Colors are hex strings, `#RRGGBB` or `#RRGGBBAA`, in sRGB. A document MAY declar
 // every effect also accepts: "visible", "blendMode"
 ```
 
+Gradient coordinates use the node unit square before `transform` and node dimensions. A default linear ramp runs from `(0, 0.5)` to `(1, 0.5)`. Radial and angular centers are `(0.5, 0.5)`; radial radius is `0.5`. Angular progress starts along positive x and increases clockwise in the y-down canvas. Diamond progress is `2 * (abs(x - 0.5) + abs(y - 0.5))`. Stops are ordered by position; colors interpolate in sRGB and clamp outside the stop range. A single stop is a constant color. Transforms must be finite and invertible.
+
+Effect dimensions are node-local canvas units. Radius is twice Gaussian sigma; zero is unblurred. Positive spread dilates the shadow mask, negative spread erodes it. Drop shadows derive from the unshadowed subtree alpha and draw behind it; inner shadows derive from inverse alpha and are clipped to subtree alpha, above its contents. Multiple shadows retain list order within each kind. Layer blurs apply after shadows/contents and before layer opacity/blend. Background blur samples already drawn artwork and is clipped to the node's rounded rectangle (ellipse for ellipse nodes). Clipping parents crop their descendants' effects. Bounds conservatively include three sigma of blur.
+
 This model mirrors Figma's paint, stroke and effect structure on purpose, to keep import lossless.
 
 ## 8. Text
@@ -238,6 +249,7 @@ A text node's content is the JSON Canvas `text` field, escaped per §8.3. Conten
 | `textAlign` / `verticalAlign` | `left`\|`center`\|`right`\|`justify` / `top`\|`middle`\|`bottom` |
 | `textDecoration` / `textCase` | `none`\|`underline`\|`strikethrough` / `none`\|`upper`\|`lower`\|`title` |
 | `autoResize` | `none` \| `width` \| `height` |
+| `truncate` | `ending`: in a fixed box, show only the lines that fit and end the last with "…" (0.1 viewer behavior) |
 | `openTypeFeatures` | `{ "liga": true, … }` |
 | `runs` | **Reserved.** Mixed styles are a future addition: `[{ "start", "end", "style" }]`, with offsets in Unicode scalar values over the unescaped content. |
 
@@ -245,7 +257,9 @@ Fills on a text node color its glyphs.
 
 ### 8.3 Markdown escaping (normative)
 
-JSON Canvas `text` is Markdown, but osign content is literal. **Writers MUST escape and readers MUST unescape**, so Markdown viewers show exactly what the designer typed.
+JSON Canvas `text` is Markdown. Nodes with `kind: "note"` preserve that Markdown source unchanged: writers MUST NOT escape it and readers MUST NOT unescape it. Notes adopted from a foreign JSON Canvas follow the same rule. Formatting is a display operation; editor offsets and stored content refer to the source.
+
+Every other kind, including design text layers (`kind: "text"`) and unknown kinds, contains literal Unicode. **Writers MUST escape and readers MUST unescape** that text, so Markdown viewers show exactly what the designer typed. The rules below apply to literal text, not notes.
 
 **Escaping:** insert `\` before:
 - Any of `` \ ` * _ [ ] < > # | ~ = $ % & ^ { } ``, wherever it appears.
@@ -272,25 +286,25 @@ Edges are standard JSON Canvas edges (`fromNode`, `toNode`, sides, ends, `color`
 
 ## 11. Canonical serialization (normative)
 
-- UTF-8, 2-space indentation, LF line endings, one value per line, trailing newline.
-- **Key order:**
-  - **Top level:** `osign`, `nodes`, `edges`, then other keys.
-  - **Node:** `id`, `type`, `x`, `y`, `width`, `height`, `color`, `label`, `text`, `file`, `subpath`, `url`, `background`, `backgroundStyle`, `osign`, then other keys.
-  - **Node `osign` object:** `kind`, `parent`, `transform`, `style`, then other keys.
-  - **Header:** `version`, `id`, `name`, `meta`, `resources`, then other keys.
-  - **Edge:** `id`, `fromNode`, `fromSide`, `fromEnd`, `toNode`, `toSide`, `toEnd`, `color`, `label`, `osign`, then other keys.
-  - **Everywhere else**, including unknown keys and everything nested in style, text and the rest: sorted lexicographically, recursively.
-- **Numbers:**
-  - Integral values are written as integers.
-  - Other values use the shortest representation that round-trips.
-  - `-0` is written as `0`.
-- **Defaults are omitted:** `rotation: 0`, `visible: true`, `locked: false`, empty `style`.
+The exact rules are in [specification §8](../osign-file-format.md#8-canonical-serialization). In short:
+
+- Input is strict JSON: UTF-8, no duplicate member names, numbers are IEEE-754 doubles.
+- Members are written in a fixed order:
+  - **Top level:** `osign`, `nodes`, `edges`, then other members.
+  - **Header:** `version`, `id`, `name`, `meta`, `resources`, then other members.
+  - **Node:** `id`, `type`, `x`, `y`, `width`, `height`, `color`, `label`, `text`, `file`, `url`, `subpath`, `background`, `backgroundStyle`, `osign`, then other members.
+  - **Node `osign` object:** `kind`, `parent`, `transform`, `style`, then other members.
+  - **Transform:** `x`, `y`, `width`, `height`, `rotation`, then other members.
+  - **Edge:** `id`, `fromNode`, `fromSide`, `fromEnd`, `toNode`, `toSide`, `toEnd`, `color`, `label`, `osign`, then other members.
+  - **Everywhere else**, including all "other members" and everything nested in style, text and extension data: sorted by UTF-16 code units, recursively.
+- The bytes are exactly ECMAScript's `JSON.stringify(value, null, 2) + "\n"`: 2-space indentation, LF, a trailing newline, minimal string escaping, and numbers in `Number::toString` form (integral values as integers, `-0` as `0`).
+- `rotation: 0` and an empty `style` are omitted. Writers SHOULD NOT write `visible: true` or `locked: false`; canonical formatting keeps them if present.
 
 ## 12. Compatibility and versioning
 
-- **Unknown keys MUST be preserved** at the top level, on nodes, inside `osign` objects and on edges.
-- `version` follows semver. Readers MUST reject a higher major version and SHOULD read a higher minor version, preserving unknown fields.
-- **Migration from 0.1:**
+- **Unknown members MUST be preserved** at every level: top level, header, nodes, node `osign` objects, transforms, styles and other `osign` values, edges and manifests.
+- `version` follows SemVer. Its compatibility level is `MAJOR.MINOR` before 1.0 and `MAJOR` from 1.0. Readers MUST refuse levels they do not implement. From 1.0, readers MUST read a higher minor version, preserving unknown members. Details: [specification §10](../osign-file-format.md#10-versions-and-compatibility).
+- **Migration from 0.1** ([specification §12](../osign-file-format.md#12-migration-from-01)):
   - Node types become kinds (`shape` becomes `rect`).
   - A text node's `label` becomes its `text`.
   - `style.fill` and `style.stroke` become `fills` and `strokes`; `borderRadius` becomes `cornerRadius`.
@@ -303,16 +317,31 @@ Edges are standard JSON Canvas edges (`fromNode`, `toNode`, sides, ends, `color`
 
 - **Derived coordinates are noisy in diffs.** JSON Canvas coordinates are absolute, so moving a parent rewrites every descendant's `x`/`y` (101 changed lines for a frame with 99 children). The osign layer changes once.
 - **Recommended merge setup:**
-  - A semantic merge driver: `*.canvas merge=osign`. It replays both sides against the merge base, merges independent edits, and reports only true conflicts.
-  - A `textconv` diff driver (`diff=osign`) that prints semantic changes ("frame-1 moved +37,0").
-- **What the driver does in tested scenarios:**
-  - It merged cleanly where git's line merge conflicted: a frame moved on one branch with a child moved on the other; both branches adding layers to the same parent; reorder plus resize of one layer; non-overlapping edits to the same text.
-  - It reported true conflicts: the same property changed differently on both sides, and overlapping text edits.
+  - A semantic merge driver (`*.canvas merge=<driver>`) that replays both sides against the merge base, merges independent edits, and reports only true conflicts. One property per value, one parent pointer and array-position ordering make this possible.
+  - A `textconv` diff driver that prints semantic changes ("frame-1 moved +37,0").
+- **What a semantic driver can resolve:** a prototype driver merged cleanly where git's line merge conflicted: a frame moved on one branch with a child moved on the other; both branches adding layers to the same parent; reorder plus resize of one layer; non-overlapping edits to the same text. It reported true conflicts: the same property changed differently on both sides, and overlapping text edits.
+- This repository does not ship a merge or diff driver. Canonical formatting (`osign fmt`) is enough to keep diffs stable.
 
 ## 14. Open items for later RFCs
 
-- Auto-layout semantics (planned as a CSS flexbox/grid subset).
-- Component overrides in detail.
+- Auto-layout (flow, wrap and grid) in `layout` and `layoutItem`.
+- Component definitions, instances and overrides in detail.
 - Variables and modes.
-- Prototyping interactions.
+- Prototyping interactions on edges.
+- Comments.
 - Mixed-style text runs.
+- Vector path details beyond §5 and boolean operation semantics.
+
+## 15. Amendments at acceptance
+
+The proposal was accepted with these changes, made so that an independent implementation can produce canonical bytes from the text alone:
+
+1. **Key order** (§11) now matches existing canonical files: transforms are written `x`, `y`, `width`, `height`, `rotation` instead of lexically, and `url` precedes `subpath`.
+2. **Numbers and strings** are defined by ECMAScript `JSON.stringify`, so integral values never carry a fraction anywhere in the file, not only in transforms. Member names sort by UTF-16 code units.
+3. **Strict input:** duplicate member names, number overflow and unpaired surrogates are errors.
+4. **Versions** (§12) use compatibility levels: before 1.0 the minor version is breaking. The release version is `0.2.0`; files marked `0.2.0-draft` remain readable.
+5. **Unknown kinds** project their JSON Canvas `type` from content, as §4.1 always did; the contradicting sentence in §5 was removed.
+6. **Transforms** keep unknown members, and malformed `osign` layers are errors instead of being silently dropped.
+7. **Notes and sections** (§4.2, §5, §8.3): plain JSON Canvas text cards are adopted as Markdown notes and groups as sections, and only non-note text is escaped.
+8. **Nodes without a JSON Canvas `type`** are derived rather than reconciled, so a tool that writes only the osign layer does not lose its colors.
+9. **Error categories** and a **conformance corpus** define reader, writer and validator conformance.

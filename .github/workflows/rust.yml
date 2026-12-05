@@ -1,0 +1,82 @@
+name: Rust and conformance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: cargo test (osign-core, osign CLI, conformance corpus)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup default stable
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: cargo-${{ runner.os }}-
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Lint
+        run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: The 0.2 examples are valid and canonical
+        run: |
+          cargo run --locked -q -p osign-cli -- validate examples/*.canvas
+          cargo run --locked -q -p osign-cli -- fmt --check examples/*.canvas
+
+  msrv:
+    name: cargo test on Rust 1.88
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust 1.88
+        run: |
+          rustup toolchain install 1.88 --profile minimal
+          rustup default 1.88
+      - name: Test
+        run: cargo test --locked
+
+  schema:
+    name: JSON Schemas accept the 0.2 examples and corpus outputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Validate
+        run: |
+          pipx run check-jsonschema==0.33.0 --check-metaschema \
+            schema/osign.schema.json schema/osign-document.schema.json
+          pipx run check-jsonschema==0.33.0 --schemafile schema/osign.schema.json \
+            examples/*.canvas conformance/migrate/*.canvas \
+            $(ls conformance/valid/*.canvas | grep -v '\.input\.')
+          pipx run check-jsonschema==0.33.0 --schemafile schema/osign-document.schema.json \
+            conformance/valid/document.json
