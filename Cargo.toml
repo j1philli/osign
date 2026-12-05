@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["rust/osign-core", "rust/osign-cli"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+repository = "https://github.com/j1philli/osign"
+homepage = "https://github.com/j1philli/osign"
+
+[workspace.dependencies]
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+proptest = "1"

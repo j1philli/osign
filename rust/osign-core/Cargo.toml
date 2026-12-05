@@ -1,0 +1,19 @@
+[package]
+name = "osign-core"
+description = "Reference implementation of the osign 0.2 design file format: codec, canonical writer, JSON Canvas validator, reconciliation and 0.1 migration"
+keywords = ["osign", "json-canvas", "design", "file-format"]
+categories = ["encoding", "parser-implementations"]
+readme = "README.md"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+serde = "1"
+serde_json.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
