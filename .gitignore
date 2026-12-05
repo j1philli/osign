@@ -11,3 +11,6 @@ web-app-dist/
 .idea/
 .vscode/
 *.iml
+
+# Rust build output
+/target/

@@ -1,4 +1,6 @@
-name: Deploy web viewer to GitHub Pages
+# Deploys the legacy viewer, which reads osign 0.1 files only. It does not
+# support osign 0.2; see README.md ("Legacy v0.1 viewer").
+name: Deploy legacy v0.1 viewer to GitHub Pages
 
 on:
   push:
@@ -34,7 +36,7 @@ jobs:
       - name: Test
         run: ./kotlin test
 
-      - name: Build web app
+      - name: Build legacy v0.1 web viewer
         run: ./build-web.sh release
 
       - uses: actions/configure-pages@v6

@@ -1,0 +1,30 @@
+{
+  "osign": {"version": "0.2.0", "id": "doc-numbers"},
+  "nodes": [
+    {
+      "id": "n", "type": "group", "x": 0, "y": 0, "width": 11, "height": 6,
+      "osign": {
+        "kind": "rect",
+        "transform": {"x": 0.0, "y": -0, "width": 10.5, "height": 5.25e0, "rotation": 0},
+        "data": {
+          "integerFloat": 1.0,
+          "negativeZero": -0.0,
+          "exponent": 1e2,
+          "tenth": 0.1,
+          "sum": 0.30000000000000004,
+          "small": 0.000001,
+          "smaller": 1.5e-7,
+          "big": 1e20,
+          "bigger": 1e21,
+          "huge": 1.7976931348623157e308,
+          "beyondDouble": 12345678901234567890,
+          "maxSafe": 9007199254740991,
+          "aboveMaxSafe": 9007199254740993,
+          "negative": -42.125,
+          "upperE": 2.5E+3
+        }
+      }
+    }
+  ],
+  "edges": []
+}

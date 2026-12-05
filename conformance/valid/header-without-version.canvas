@@ -1,0 +1,26 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "name": "No version"
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 10,
+      "height": 10,
+      "osign": {
+        "kind": "rect",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 10,
+          "height": 10
+        }
+      }
+    }
+  ],
+  "edges": []
+}

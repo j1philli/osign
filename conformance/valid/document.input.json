@@ -1,0 +1,8 @@
+{
+  "pages": [
+    {"file": "pages/page-2.canvas", "name": "Screens", "id": "page-2", "thumbnail": "assets/thumb.png"},
+    {"name": "Flows", "id": "page-1", "file": "pages/page-1.canvas"}
+  ],
+  "x-tool": {"b": 1, "a": 2.0},
+  "osign": {"resources": {"components": []}, "name": "Checkout flow", "meta": {"created_at": "2026-01-01T00:00:00Z"}, "id": "doc-checkout", "version": "0.2.0"}
+}

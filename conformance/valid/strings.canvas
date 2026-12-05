@@ -1,0 +1,35 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "name": "Café 😀 / slash"
+  },
+  "nodes": [
+    {
+      "id": "nA",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1,
+      "label": "tab\there \"quoted\" back\\slash \u0001 \u001f del ls  nbsp ",
+      "osign": {
+        "kind": "rect",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        },
+        "data": {
+          "": 6,
+          "Z": 5,
+          "e": 2,
+          "é": 1,
+          "😀": 3,
+          "～": 4
+        }
+      }
+    }
+  ],
+  "edges": []
+}

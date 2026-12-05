@@ -1,4 +1,4 @@
-name: CI
+name: Legacy v0.1 viewer CI
 
 on:
   pull_request:
@@ -16,7 +16,7 @@ env:
   KOTLIN_CLI_NO_WELCOME_BANNER: 1
 
 jobs:
-  build-and-test:
+  legacy-viewer:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

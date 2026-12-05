@@ -1,0 +1,99 @@
+{
+  "osign": {
+    "version": "0.2.0"
+  },
+  "nodes": [
+    {
+      "id": "g1",
+      "type": "group",
+      "x": -40,
+      "y": -60,
+      "width": 620,
+      "height": 360,
+      "color": "5",
+      "label": "Ideas",
+      "osign": {
+        "kind": "section",
+        "transform": {
+          "x": -40,
+          "y": -60,
+          "width": 620,
+          "height": 360
+        },
+        "style": {
+          "canvasColor": "5"
+        }
+      }
+    },
+    {
+      "id": "t1",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 260,
+      "height": 120,
+      "text": "# Launch plan\nShip the **viewer** first.",
+      "osign": {
+        "kind": "note",
+        "parent": "g1",
+        "transform": {
+          "x": 40,
+          "y": 60,
+          "width": 260,
+          "height": 120
+        }
+      }
+    },
+    {
+      "id": "t2",
+      "type": "text",
+      "x": 300,
+      "y": 0,
+      "width": 240,
+      "height": 60,
+      "color": "4",
+      "text": "Collect feedback",
+      "osign": {
+        "kind": "note",
+        "parent": "g1",
+        "transform": {
+          "x": 340,
+          "y": 60,
+          "width": 240,
+          "height": 60
+        },
+        "style": {
+          "canvasColor": "4"
+        }
+      }
+    },
+    {
+      "id": "l1",
+      "type": "link",
+      "x": 300,
+      "y": 120,
+      "width": 240,
+      "height": 80,
+      "url": "https://jsoncanvas.org",
+      "osign": {
+        "kind": "link",
+        "parent": "g1",
+        "transform": {
+          "x": 340,
+          "y": 180,
+          "width": 240,
+          "height": 80
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "t1",
+      "fromSide": "right",
+      "toNode": "t2",
+      "toSide": "left"
+    }
+  ]
+}

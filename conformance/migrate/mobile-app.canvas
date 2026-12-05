@@ -1,0 +1,1911 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "id": "doc-mobile",
+    "name": "Mobile App Demo",
+    "meta": {
+      "author": "sample",
+      "created_at": "2025-02-09T12:00:00Z"
+    },
+    "resources": {
+      "assets": [
+        {
+          "file": "resources/mobile/hero.png",
+          "id": "asset-hero",
+          "mimeType": "image/png"
+        },
+        {
+          "file": "resources/mobile/card.png",
+          "id": "asset-card",
+          "mimeType": "image/png"
+        },
+        {
+          "file": "resources/mobile/avatar.png",
+          "id": "asset-avatar",
+          "mimeType": "image/png"
+        }
+      ],
+      "tokens": [
+        {
+          "fontFamily": "Sora",
+          "fontSize": 30,
+          "fontWeight": 700,
+          "id": "heading/l",
+          "lineHeight": 36
+        },
+        {
+          "fontFamily": "Sora",
+          "fontSize": 24,
+          "fontWeight": 700,
+          "id": "heading/m",
+          "lineHeight": 30
+        },
+        {
+          "fontFamily": "Sora",
+          "fontSize": 18,
+          "fontWeight": 600,
+          "id": "heading/s",
+          "lineHeight": 24
+        },
+        {
+          "fontFamily": "Manrope",
+          "fontSize": 15,
+          "fontWeight": 600,
+          "id": "body/m",
+          "lineHeight": 22
+        },
+        {
+          "fontFamily": "Manrope",
+          "fontSize": 13,
+          "fontWeight": 600,
+          "id": "body/s",
+          "lineHeight": 18
+        },
+        {
+          "fontFamily": "Manrope",
+          "fontSize": 12,
+          "fontWeight": 700,
+          "id": "label/chip",
+          "lineHeight": 16
+        }
+      ]
+    },
+    "migratedFrom": "0.1.0"
+  },
+  "nodes": [
+    {
+      "id": "frame-phone",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 420,
+      "height": 880,
+      "color": "#f5f7ff",
+      "label": "Phone Mock",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 420,
+          "height": 880
+        },
+        "style": {
+          "cornerRadius": 48,
+          "fills": [
+            {
+              "color": "#f5f7ff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#dce4ff",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-title",
+      "type": "text",
+      "x": 28,
+      "y": 28,
+      "width": 280,
+      "height": 34,
+      "color": "#0f172a",
+      "text": "Omni search",
+      "osign": {
+        "kind": "text",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 28,
+          "y": 28,
+          "width": 280,
+          "height": 34
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "heading/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-subtitle",
+      "type": "text",
+      "x": 28,
+      "y": 64,
+      "width": 320,
+      "height": 28,
+      "color": "#475569",
+      "text": "Combine every network into one fast search.",
+      "osign": {
+        "kind": "text",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 28,
+          "y": 64,
+          "width": 320,
+          "height": 28
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#475569",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-search",
+      "type": "group",
+      "x": 22,
+      "y": 102,
+      "width": 376,
+      "height": 62,
+      "label": "Search bar",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 102,
+          "width": 376,
+          "height": 62
+        }
+      }
+    },
+    {
+      "id": "shape-search",
+      "type": "group",
+      "x": 22,
+      "y": 104,
+      "width": 292,
+      "height": 56,
+      "color": "#ffffff",
+      "label": "Search field",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-search",
+        "transform": {
+          "x": 0,
+          "y": 2,
+          "width": 292,
+          "height": 56
+        },
+        "style": {
+          "cornerRadius": 18,
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shape-search-icon",
+      "type": "group",
+      "x": 36,
+      "y": 118,
+      "width": 32,
+      "height": 32,
+      "color": "#e0f2fe",
+      "label": "Lens",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-search",
+        "transform": {
+          "x": 14,
+          "y": 16,
+          "width": 32,
+          "height": 32
+        },
+        "style": {
+          "cornerRadius": 16,
+          "fills": [
+            {
+              "color": "#e0f2fe",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bae6fd",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-search-icon",
+      "type": "text",
+      "x": 47,
+      "y": 127,
+      "width": 14,
+      "height": 16,
+      "color": "#0284c7",
+      "text": "Q",
+      "osign": {
+        "kind": "text",
+        "parent": "group-search",
+        "transform": {
+          "x": 25,
+          "y": 25,
+          "width": 14,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0284c7",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-search-placeholder",
+      "type": "text",
+      "x": 84,
+      "y": 126,
+      "width": 208,
+      "height": 22,
+      "color": "#0f172a",
+      "text": "Search messages, files...",
+      "osign": {
+        "kind": "text",
+        "parent": "group-search",
+        "transform": {
+          "x": 62,
+          "y": 24,
+          "width": 208,
+          "height": 22
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-search-cancel",
+      "type": "text",
+      "x": 326,
+      "y": 126,
+      "width": 64,
+      "height": 22,
+      "color": "#2563eb",
+      "text": "Cancel",
+      "osign": {
+        "kind": "text",
+        "parent": "group-search",
+        "transform": {
+          "x": 304,
+          "y": 24,
+          "width": 64,
+          "height": 22
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#2563eb",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-filters",
+      "type": "group",
+      "x": 22,
+      "y": 176,
+      "width": 376,
+      "height": 42,
+      "label": "Quick filters",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 176,
+          "width": 376,
+          "height": 42
+        }
+      }
+    },
+    {
+      "id": "shape-filter-images",
+      "type": "group",
+      "x": 22,
+      "y": 176,
+      "width": 88,
+      "height": 38,
+      "color": "#e0f2fe",
+      "label": "Images chip",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-filters",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 88,
+          "height": 38
+        },
+        "style": {
+          "cornerRadius": 14,
+          "fills": [
+            {
+              "color": "#e0f2fe",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bfdbfe",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-filter-images",
+      "type": "text",
+      "x": 44,
+      "y": 187,
+      "width": 48,
+      "height": 16,
+      "color": "#0f172a",
+      "text": "Images",
+      "osign": {
+        "kind": "text",
+        "parent": "group-filters",
+        "transform": {
+          "x": 22,
+          "y": 11,
+          "width": 48,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-filter-links",
+      "type": "group",
+      "x": 118,
+      "y": 176,
+      "width": 88,
+      "height": 38,
+      "color": "#f1f5f9",
+      "label": "Links chip",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-filters",
+        "transform": {
+          "x": 96,
+          "y": 0,
+          "width": 88,
+          "height": 38
+        },
+        "style": {
+          "cornerRadius": 14,
+          "fills": [
+            {
+              "color": "#f1f5f9",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-filter-links",
+      "type": "text",
+      "x": 142,
+      "y": 187,
+      "width": 44,
+      "height": 16,
+      "color": "#0f172a",
+      "text": "Links",
+      "osign": {
+        "kind": "text",
+        "parent": "group-filters",
+        "transform": {
+          "x": 120,
+          "y": 11,
+          "width": 44,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-filter-files",
+      "type": "group",
+      "x": 214,
+      "y": 176,
+      "width": 88,
+      "height": 38,
+      "color": "#f1f5f9",
+      "label": "Files chip",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-filters",
+        "transform": {
+          "x": 192,
+          "y": 0,
+          "width": 88,
+          "height": 38
+        },
+        "style": {
+          "cornerRadius": 14,
+          "fills": [
+            {
+              "color": "#f1f5f9",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-filter-files",
+      "type": "text",
+      "x": 240,
+      "y": 187,
+      "width": 40,
+      "height": 16,
+      "color": "#0f172a",
+      "text": "Files",
+      "osign": {
+        "kind": "text",
+        "parent": "group-filters",
+        "transform": {
+          "x": 218,
+          "y": 11,
+          "width": 40,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-filter-locations",
+      "type": "group",
+      "x": 310,
+      "y": 176,
+      "width": 88,
+      "height": 38,
+      "color": "#f1f5f9",
+      "label": "Locations chip",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-filters",
+        "transform": {
+          "x": 288,
+          "y": 0,
+          "width": 88,
+          "height": 38
+        },
+        "style": {
+          "cornerRadius": 14,
+          "fills": [
+            {
+              "color": "#f1f5f9",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-filter-locations",
+      "type": "text",
+      "x": 328,
+      "y": 187,
+      "width": 68,
+      "height": 16,
+      "color": "#0f172a",
+      "text": "Locations",
+      "osign": {
+        "kind": "text",
+        "parent": "group-filters",
+        "transform": {
+          "x": 306,
+          "y": 11,
+          "width": 68,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-networks",
+      "type": "group",
+      "x": 22,
+      "y": 228,
+      "width": 376,
+      "height": 84,
+      "label": "Networks",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 228,
+          "width": 376,
+          "height": 84
+        }
+      }
+    },
+    {
+      "id": "shape-network-beeper",
+      "type": "group",
+      "x": 36,
+      "y": 228,
+      "width": 52,
+      "height": 52,
+      "color": "#fef9c3",
+      "label": "Beeper",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-networks",
+        "transform": {
+          "x": 14,
+          "y": 0,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#fef9c3",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#fde68a",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-network-beeper",
+      "type": "text",
+      "x": 28,
+      "y": 284,
+      "width": 68,
+      "height": 16,
+      "color": "#854d0e",
+      "text": "Beeper",
+      "osign": {
+        "kind": "text",
+        "parent": "group-networks",
+        "transform": {
+          "x": 6,
+          "y": 56,
+          "width": 68,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#854d0e",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-network-discord",
+      "type": "group",
+      "x": 110,
+      "y": 228,
+      "width": 52,
+      "height": 52,
+      "color": "#e0e7ff",
+      "label": "Discord",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-networks",
+        "transform": {
+          "x": 88,
+          "y": 0,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#e0e7ff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#c7d2fe",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-network-discord",
+      "type": "text",
+      "x": 102,
+      "y": 284,
+      "width": 68,
+      "height": 16,
+      "color": "#312e81",
+      "text": "Discord",
+      "osign": {
+        "kind": "text",
+        "parent": "group-networks",
+        "transform": {
+          "x": 80,
+          "y": 56,
+          "width": 68,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#312e81",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-network-messenger",
+      "type": "group",
+      "x": 184,
+      "y": 228,
+      "width": 52,
+      "height": 52,
+      "color": "#e0f2fe",
+      "label": "Messenger",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-networks",
+        "transform": {
+          "x": 162,
+          "y": 0,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#e0f2fe",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bae6fd",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-network-messenger",
+      "type": "text",
+      "x": 172,
+      "y": 284,
+      "width": 76,
+      "height": 16,
+      "color": "#075985",
+      "text": "Messenger",
+      "osign": {
+        "kind": "text",
+        "parent": "group-networks",
+        "transform": {
+          "x": 150,
+          "y": 56,
+          "width": 76,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#075985",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-network-imessage",
+      "type": "group",
+      "x": 258,
+      "y": 228,
+      "width": 52,
+      "height": 52,
+      "color": "#dcfce7",
+      "label": "iMessage",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-networks",
+        "transform": {
+          "x": 236,
+          "y": 0,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#dcfce7",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bbf7d0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-network-imessage",
+      "type": "text",
+      "x": 248,
+      "y": 284,
+      "width": 76,
+      "height": 16,
+      "color": "#166534",
+      "text": "iMessage",
+      "osign": {
+        "kind": "text",
+        "parent": "group-networks",
+        "transform": {
+          "x": 226,
+          "y": 56,
+          "width": 76,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#166534",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-network-slack",
+      "type": "group",
+      "x": 332,
+      "y": 228,
+      "width": 52,
+      "height": 52,
+      "color": "#fee2e2",
+      "label": "Slack",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-networks",
+        "transform": {
+          "x": 310,
+          "y": 0,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#fee2e2",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#fecdd3",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-network-slack",
+      "type": "text",
+      "x": 328,
+      "y": 284,
+      "width": 64,
+      "height": 16,
+      "color": "#9f1239",
+      "text": "Slack",
+      "osign": {
+        "kind": "text",
+        "parent": "group-networks",
+        "transform": {
+          "x": 306,
+          "y": 56,
+          "width": 64,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#9f1239",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-section-title",
+      "type": "text",
+      "x": 28,
+      "y": 322,
+      "width": 200,
+      "height": 24,
+      "color": "#0f172a",
+      "text": "Recent results",
+      "osign": {
+        "kind": "text",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 28,
+          "y": 322,
+          "width": 200,
+          "height": 24
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "heading/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-section-subtitle",
+      "type": "text",
+      "x": 28,
+      "y": 346,
+      "width": 260,
+      "height": 18,
+      "color": "#475569",
+      "text": "Blended relevance from every network.",
+      "osign": {
+        "kind": "text",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 28,
+          "y": 346,
+          "width": 260,
+          "height": 18
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#475569",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-card-stephanie",
+      "type": "group",
+      "x": 22,
+      "y": 368,
+      "width": 376,
+      "height": 114,
+      "label": "Result card 1",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 368,
+          "width": 376,
+          "height": 114
+        }
+      }
+    },
+    {
+      "id": "shape-card-stephanie",
+      "type": "group",
+      "x": 22,
+      "y": 368,
+      "width": 376,
+      "height": 114,
+      "color": "#ffffff",
+      "label": "Card surface",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 376,
+          "height": 114
+        },
+        "style": {
+          "cornerRadius": 20,
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "image-stephanie",
+      "type": "file",
+      "x": 36,
+      "y": 392,
+      "width": 52,
+      "height": 52,
+      "label": "Stephanie avatar",
+      "file": "resources/mobile/avatar.png",
+      "osign": {
+        "kind": "image",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 14,
+          "y": 24,
+          "width": 52,
+          "height": 52
+        },
+        "data": {
+          "assetId": "asset-avatar"
+        }
+      }
+    },
+    {
+      "id": "text-stephanie-name",
+      "type": "text",
+      "x": 100,
+      "y": 386,
+      "width": 200,
+      "height": 22,
+      "color": "#0f172a",
+      "text": "Stephanie Mead",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 78,
+          "y": 18,
+          "width": 200,
+          "height": 22
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-stephanie-snippet",
+      "type": "text",
+      "x": 100,
+      "y": 412,
+      "width": 228,
+      "height": 38,
+      "color": "#334155",
+      "text": "I'll grab some groceries to make fresh veggie wraps for tonight.",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 78,
+          "y": 44,
+          "width": 228,
+          "height": 38
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#334155",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-stephanie-pill",
+      "type": "group",
+      "x": 100,
+      "y": 444,
+      "width": 104,
+      "height": 26,
+      "color": "#e0f2fe",
+      "label": "Messenger",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 78,
+          "y": 76,
+          "width": 104,
+          "height": 26
+        },
+        "style": {
+          "cornerRadius": 10,
+          "fills": [
+            {
+              "color": "#e0f2fe",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bfdbfe",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-stephanie-pill",
+      "type": "text",
+      "x": 120,
+      "y": 450,
+      "width": 84,
+      "height": 16,
+      "color": "#075985",
+      "text": "Messenger",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 98,
+          "y": 82,
+          "width": 84,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#075985",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-stephanie-time",
+      "type": "text",
+      "x": 320,
+      "y": 386,
+      "width": 64,
+      "height": 16,
+      "color": "#475569",
+      "text": "11:18 AM",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-stephanie",
+        "transform": {
+          "x": 298,
+          "y": 18,
+          "width": 64,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#475569",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-card-camera",
+      "type": "group",
+      "x": 22,
+      "y": 496,
+      "width": 376,
+      "height": 114,
+      "label": "Result card 2",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 496,
+          "width": 376,
+          "height": 114
+        }
+      }
+    },
+    {
+      "id": "shape-card-camera",
+      "type": "group",
+      "x": 22,
+      "y": 496,
+      "width": 376,
+      "height": 114,
+      "color": "#ffffff",
+      "label": "Card surface",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 376,
+          "height": 114
+        },
+        "style": {
+          "cornerRadius": 20,
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shape-camera-avatar",
+      "type": "group",
+      "x": 36,
+      "y": 520,
+      "width": 52,
+      "height": 52,
+      "color": "#f5d0fe",
+      "label": "Camera Club avatar",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 14,
+          "y": 24,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#f5d0fe",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#f0abfc",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-camera-name",
+      "type": "text",
+      "x": 100,
+      "y": 514,
+      "width": 200,
+      "height": 22,
+      "color": "#0f172a",
+      "text": "Red Hook Camera Club",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 78,
+          "y": 18,
+          "width": 200,
+          "height": 22
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-camera-snippet",
+      "type": "text",
+      "x": 100,
+      "y": 540,
+      "width": 232,
+      "height": 38,
+      "color": "#334155",
+      "text": "We still need the wide lens for Saturday's shoot. I'll bring the tripod and filters.",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 78,
+          "y": 44,
+          "width": 232,
+          "height": 38
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#334155",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-camera-pill",
+      "type": "group",
+      "x": 100,
+      "y": 572,
+      "width": 92,
+      "height": 26,
+      "color": "#e0e7ff",
+      "label": "Discord",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 78,
+          "y": 76,
+          "width": 92,
+          "height": 26
+        },
+        "style": {
+          "cornerRadius": 10,
+          "fills": [
+            {
+              "color": "#e0e7ff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#c7d2fe",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-camera-pill",
+      "type": "text",
+      "x": 120,
+      "y": 578,
+      "width": 60,
+      "height": 16,
+      "color": "#312e81",
+      "text": "Discord",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 98,
+          "y": 82,
+          "width": 60,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#312e81",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-camera-time",
+      "type": "text",
+      "x": 324,
+      "y": 514,
+      "width": 60,
+      "height": 16,
+      "color": "#475569",
+      "text": "10:53 AM",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-camera",
+        "transform": {
+          "x": 302,
+          "y": 18,
+          "width": 60,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#475569",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "group-card-mary",
+      "type": "group",
+      "x": 22,
+      "y": 624,
+      "width": 376,
+      "height": 114,
+      "label": "Result card 3",
+      "osign": {
+        "kind": "group",
+        "parent": "frame-phone",
+        "transform": {
+          "x": 22,
+          "y": 624,
+          "width": 376,
+          "height": 114
+        }
+      }
+    },
+    {
+      "id": "shape-card-mary",
+      "type": "group",
+      "x": 22,
+      "y": 624,
+      "width": 376,
+      "height": 114,
+      "color": "#ffffff",
+      "label": "Card surface",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 376,
+          "height": 114
+        },
+        "style": {
+          "cornerRadius": 20,
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#e2e8f0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shape-mary-avatar",
+      "type": "group",
+      "x": 36,
+      "y": 648,
+      "width": 52,
+      "height": 52,
+      "color": "#d9f99d",
+      "label": "Mary avatar",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 14,
+          "y": 24,
+          "width": 52,
+          "height": 52
+        },
+        "style": {
+          "cornerRadius": 26,
+          "fills": [
+            {
+              "color": "#d9f99d",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bef264",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-mary-name",
+      "type": "text",
+      "x": 100,
+      "y": 642,
+      "width": 180,
+      "height": 22,
+      "color": "#0f172a",
+      "text": "Mary White",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 78,
+          "y": 18,
+          "width": 180,
+          "height": 22
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#0f172a",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-mary-snippet",
+      "type": "text",
+      "x": 100,
+      "y": 668,
+      "width": 236,
+      "height": 38,
+      "color": "#334155",
+      "text": "This is the pocket we packed for the ferry. Sending it to the group now.",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 78,
+          "y": 44,
+          "width": 236,
+          "height": 38
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#334155",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/m"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-mary-pill",
+      "type": "group",
+      "x": 100,
+      "y": 700,
+      "width": 104,
+      "height": 26,
+      "color": "#dcfce7",
+      "label": "iMessage",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 78,
+          "y": 76,
+          "width": 104,
+          "height": 26
+        },
+        "style": {
+          "cornerRadius": 10,
+          "fills": [
+            {
+              "color": "#dcfce7",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#bbf7d0",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-mary-pill",
+      "type": "text",
+      "x": 120,
+      "y": 706,
+      "width": 80,
+      "height": 16,
+      "color": "#166534",
+      "text": "iMessage",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 98,
+          "y": 82,
+          "width": 80,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#166534",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/chip"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "text-mary-time",
+      "type": "text",
+      "x": 328,
+      "y": 642,
+      "width": 60,
+      "height": 16,
+      "color": "#475569",
+      "text": "9:45 AM",
+      "osign": {
+        "kind": "text",
+        "parent": "group-card-mary",
+        "transform": {
+          "x": 306,
+          "y": 18,
+          "width": 60,
+          "height": 16
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#475569",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "body/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "asset-hero",
+      "type": "file",
+      "x": 470,
+      "y": 60,
+      "width": 120,
+      "height": 80,
+      "label": "Hero source",
+      "file": "resources/mobile/hero.png",
+      "osign": {
+        "kind": "asset",
+        "transform": {
+          "x": 470,
+          "y": 60,
+          "width": 120,
+          "height": 80
+        },
+        "data": {
+          "kind": "image"
+        }
+      }
+    },
+    {
+      "id": "asset-card",
+      "type": "file",
+      "x": 470,
+      "y": 160,
+      "width": 120,
+      "height": 80,
+      "label": "Card art source",
+      "file": "resources/mobile/card.png",
+      "osign": {
+        "kind": "asset",
+        "transform": {
+          "x": 470,
+          "y": 160,
+          "width": 120,
+          "height": 80
+        },
+        "data": {
+          "kind": "image"
+        }
+      }
+    },
+    {
+      "id": "asset-avatar",
+      "type": "file",
+      "x": 470,
+      "y": 260,
+      "width": 120,
+      "height": 80,
+      "label": "Avatar source",
+      "file": "resources/mobile/avatar.png",
+      "osign": {
+        "kind": "asset",
+        "transform": {
+          "x": 470,
+          "y": 260,
+          "width": 120,
+          "height": 80
+        },
+        "data": {
+          "kind": "image"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-card1-avatar",
+      "fromNode": "group-card-stephanie",
+      "toNode": "image-stephanie",
+      "label": "references"
+    }
+  ]
+}

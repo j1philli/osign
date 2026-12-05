@@ -1,0 +1,19 @@
+[package]
+name = "osign-cli"
+description = "The osign command-line tool: validate, format and migrate osign 0.2 files"
+keywords = ["osign", "json-canvas", "design", "cli"]
+categories = ["command-line-utilities"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "osign"
+path = "src/main.rs"
+
+[dependencies]
+osign-core = { version = "0.2.0", path = "../osign-core" }
+serde_json.workspace = true

@@ -1,0 +1,384 @@
+{
+  "osign": {
+    "version": "0.2.0",
+    "id": "doc-hello",
+    "name": "Hello osign",
+    "meta": {
+      "author": "sample",
+      "created_at": "2025-02-09T12:00:00Z"
+    },
+    "resources": {
+      "assets": [
+        {
+          "file": "resources/images/avatar.png",
+          "id": "asset-avatar",
+          "mimeType": "image/png"
+        }
+      ],
+      "tokens": [
+        {
+          "fontFamily": "Inter",
+          "fontSize": 48,
+          "fontWeight": 600,
+          "id": "heading/xxl",
+          "lineHeight": 60
+        },
+        {
+          "fontFamily": "Inter",
+          "fontSize": 14,
+          "fontWeight": 500,
+          "id": "label/s",
+          "lineHeight": 20
+        },
+        {
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": 600,
+          "id": "button/l",
+          "lineHeight": 24
+        }
+      ]
+    },
+    "migratedFrom": "0.1.0"
+  },
+  "nodes": [
+    {
+      "id": "frame-hero",
+      "type": "group",
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 540,
+      "color": "#f6f6ff",
+      "label": "Marketing Hero",
+      "osign": {
+        "kind": "frame",
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "width": 960,
+          "height": 540
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#f6f6ff",
+              "type": "solid"
+            }
+          ]
+        },
+        "layout": {
+          "layoutMode": "vertical",
+          "padding": {
+            "bottom": 32,
+            "left": 32,
+            "right": 32,
+            "top": 32
+          },
+          "spacing": 24
+        }
+      }
+    },
+    {
+      "id": "text-title",
+      "type": "text",
+      "x": 48,
+      "y": 64,
+      "width": 480,
+      "height": 60,
+      "color": "#111322",
+      "text": "Design systems in plain JSON",
+      "osign": {
+        "kind": "text",
+        "parent": "frame-hero",
+        "transform": {
+          "x": 48,
+          "y": 64,
+          "width": 480,
+          "height": 60
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#111322",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "heading/xxl"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "shape-card",
+      "type": "group",
+      "x": 48,
+      "y": 160,
+      "width": 420,
+      "height": 220,
+      "color": "#ffffff",
+      "label": "Feature Card",
+      "osign": {
+        "kind": "rect",
+        "parent": "frame-hero",
+        "transform": {
+          "x": 48,
+          "y": 160,
+          "width": 420,
+          "height": 220
+        },
+        "style": {
+          "cornerRadius": 16,
+          "fills": [
+            {
+              "color": "#ffffff",
+              "type": "solid"
+            }
+          ],
+          "shadow": "0px 30px 60px rgba(21,24,77,0.1)",
+          "strokes": [
+            {
+              "color": "#c3c7ff",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "group-badge",
+      "type": "group",
+      "x": 60,
+      "y": 190,
+      "width": 200,
+      "height": 64,
+      "label": "Beta badge",
+      "osign": {
+        "kind": "group",
+        "parent": "shape-card",
+        "transform": {
+          "x": 12,
+          "y": 30,
+          "width": 200,
+          "height": 64
+        }
+      }
+    },
+    {
+      "id": "shape-badge-bg",
+      "type": "group",
+      "x": 60,
+      "y": 195,
+      "width": 200,
+      "height": 36,
+      "color": "#e6f0ff",
+      "label": "Badge background",
+      "osign": {
+        "kind": "rect",
+        "parent": "group-badge",
+        "transform": {
+          "x": 0,
+          "y": 5,
+          "width": 200,
+          "height": 36
+        },
+        "style": {
+          "cornerRadius": 32,
+          "fills": [
+            {
+              "color": "#e6f0ff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#3366ff",
+              "type": "solid"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "text-badge",
+      "type": "text",
+      "x": 88,
+      "y": 202,
+      "width": 120,
+      "height": 24,
+      "color": "#1a1f6c",
+      "text": "beta access",
+      "osign": {
+        "kind": "text",
+        "parent": "group-badge",
+        "transform": {
+          "x": 28,
+          "y": 12,
+          "width": 120,
+          "height": 24
+        },
+        "style": {
+          "fills": [
+            {
+              "color": "#1a1f6c",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "label/s"
+        },
+        "text": {
+          "autoResize": "none",
+          "truncate": "ending"
+        }
+      }
+    },
+    {
+      "id": "image-avatar",
+      "type": "file",
+      "x": 520,
+      "y": 120,
+      "width": 280,
+      "height": 280,
+      "label": "Author photo",
+      "file": "resources/images/avatar.png",
+      "osign": {
+        "kind": "image",
+        "parent": "frame-hero",
+        "transform": {
+          "x": 520,
+          "y": 120,
+          "width": 280,
+          "height": 280
+        },
+        "data": {
+          "assetId": "asset-avatar"
+        }
+      }
+    },
+    {
+      "id": "instance-button",
+      "type": "group",
+      "x": 48,
+      "y": 420,
+      "width": 200,
+      "height": 64,
+      "color": "#2030d8",
+      "label": "Instance > CTA",
+      "osign": {
+        "kind": "instance",
+        "parent": "frame-hero",
+        "transform": {
+          "x": 48,
+          "y": 420,
+          "width": 200,
+          "height": 64
+        },
+        "style": {
+          "cornerRadius": 16,
+          "fills": [
+            {
+              "color": "#2030d8",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#0e144e",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "button/l"
+        },
+        "component": {
+          "key": "button/primary",
+          "variantProps": {
+            "icon": "arrow-right",
+            "size": "large",
+            "tone": "brand"
+          }
+        }
+      }
+    },
+    {
+      "id": "asset-avatar",
+      "type": "file",
+      "x": 820,
+      "y": 60,
+      "width": 120,
+      "height": 120,
+      "label": "Avatar source",
+      "file": "resources/images/avatar.png",
+      "osign": {
+        "kind": "asset",
+        "transform": {
+          "x": 820,
+          "y": 60,
+          "width": 120,
+          "height": 120
+        },
+        "data": {
+          "kind": "image"
+        }
+      }
+    },
+    {
+      "id": "component-button",
+      "type": "group",
+      "x": 40,
+      "y": 440,
+      "width": 160,
+      "height": 60,
+      "color": "#3040ff",
+      "label": "Primary Button",
+      "osign": {
+        "kind": "component",
+        "transform": {
+          "x": 40,
+          "y": 440,
+          "width": 160,
+          "height": 60
+        },
+        "style": {
+          "cornerRadius": 16,
+          "fills": [
+            {
+              "color": "#3040ff",
+              "type": "solid"
+            }
+          ],
+          "strokes": [
+            {
+              "color": "#101655",
+              "type": "solid"
+            }
+          ],
+          "typographyTokenId": "button/l"
+        },
+        "component": {
+          "key": "button/primary",
+          "variantProps": {
+            "size": "large",
+            "tone": "brand"
+          }
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-image-asset",
+      "fromNode": "image-avatar",
+      "toNode": "asset-avatar",
+      "label": "references"
+    },
+    {
+      "id": "edge-component-instance",
+      "fromNode": "component-button",
+      "toNode": "instance-button",
+      "label": "contains"
+    }
+  ]
+}
